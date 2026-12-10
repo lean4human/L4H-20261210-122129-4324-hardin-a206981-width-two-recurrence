@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At height one there are four binary rows. The natural-height extension gives one empty array at height zero, which the generating-series definition treats separately.",
+      "clause": "array-count",
+      "conclusion": "The source symbol a(n) denotes the cardinality of the actual valid arrays, which is precisely the value returned by HardinA206981.a.",
+      "definitions": "A curried function from Fin n and Fin 2 into Bool assigns exactly one binary entry to each cell. Nat.card counts the subtype that passes Avoids.",
+      "dependencies": "The definition uses finite indices, Bool, Nat.card and the separately defined Avoids predicate. It depends on no enumeration formula.",
+      "hypotheses": "The width is fixed at two and there are exactly two possible entries. The counting definition has no recurrence or initial values as input.",
+      "nonvacuity": "The array function space is finite and has valid elements, since an assignment constant at false contains neither alternating triple.",
+      "quantifiers": "The count is defined for every natural height, and the statement uses it at every positive height where the two obligations call for it.",
+      "scope_and_credit": "This is the array family in Hardin’s A206981 NAME, local HTML line 131. The TrureTuring result proves formulas for that family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both triples are unchanged on reversal. Thus testing each straight direction with one chosen orientation preserves both prohibitions.",
+      "clause": "forbidden-patterns",
+      "conclusion": "Avoids negates Forbidden at each eligible triple, requiring the rectangle to contain neither of the two source patterns.",
+      "definitions": "False is zero and true is one. The two conjunctions give exactly false-true-false and true-false-true, combined by disjunction.",
+      "dependencies": "Forbidden is a closed Boolean pattern definition. Avoids uses it after checking StraightTriple and adds no extra pattern condition.",
+      "hypotheses": "Only entries of a consecutive triple in a designated direction are tested by Avoids. The alphabet has exactly two entries.",
+      "nonvacuity": "The assignments false-true-false and true-false-true satisfy the predicate, while a constant triple satisfies neither disjunct.",
+      "quantifiers": "The three Boolean arguments describe a triple of entries. Avoids tests this predicate at every straight triple of cells in the array.",
+      "scope_and_credit": "The patterns are literal in Hardin’s NAME at local HTML line 131. Neither a third forbidden pattern nor a wider family is included.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only the vertical step can fit twice within two columns. The palindromic patterns make the orientation of each eligible segment immaterial.",
+      "clause": "straight-segments",
+      "conclusion": "The step equations implement all four directions in NAME and apply the forbidden entries in their order along the segment.",
+      "definitions": "The steps (0,1), (1,0), (1,1) and (1,-1) represent rows, columns, diagonals and antidiagonals, with unit increments in the active coordinates.",
+      "dependencies": "The geometry uses integer equations on the values of finite indices. The array predicate delegates the entry test to Forbidden.",
+      "hypotheses": "Each pair of successive cells must have the same permitted step, which gives consecutiveness along a straight line inside the given rectangle.",
+      "nonvacuity": "At height three the three cells in either column realize a permitted triple, so the avoidance condition is operative at that height.",
+      "quantifiers": "StraightTriple permits a single common step for each ordered triple of cells. Avoids universally tests the triples for which such a step exists.",
+      "scope_and_credit": "The four directions are specified in Hardin’s NAME, local HTML line 131. Their width-two specialization agrees with the fixed archive, lines 47–50.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At heights one and two there is no vertical length-three segment and the width excludes the other three directions. Counts of four and sixteen are consistent with the source list.",
+      "clause": "rectangle-boundary",
+      "conclusion": "Avoids excludes a forbidden triple exactly when the three finite cells satisfy the genuine straight-step equations.",
+      "definitions": "Finite coordinates designate rectangle cells, while StraightTriple compares their integer values with ordinary addition in each coordinate.",
+      "dependencies": "The bounded quantifier supplies the in-bounds domain, and the integer equations in StraightTriple enforce the ordinary rectangular boundary.",
+      "hypotheses": "The consecutive cells are required to exist within the array. No arithmetic modulo either the height or the width is imposed.",
+      "nonvacuity": "Constant arrays satisfy Avoids at every positive height, while vertical alternating triples are disallowed whenever three rows are available.",
+      "quantifiers": "Every candidate p, q and r lies in Fin n × Fin 2. The quantifier covers all in-bounds cells and cannot select a point outside the rectangle.",
+      "scope_and_credit": "The ordinary-array reading agrees with A206981 NAME, the height-four examples and the registered archive, lines 45–50.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first tested height is four, with lag heights three, two and one. The formula never uses the artificial extension of the array count at zero.",
+      "clause": "signed-recurrence",
+      "conclusion": "The equality reads a(n) = 2 a(n−1) + 2 a(n−2) − a(n−3), with the same signs and coefficients as the first FORMULA paragraph.",
+      "definitions": "Each term is the integer cast of the cardinality of valid arrays at its own height. The last term is subtracted in the integers.",
+      "dependencies": "The recurrence uses HardinA206981.a, with integer casts before the count subtraction. The natural subtractions only compute lag indices under the guard.",
+      "hypotheses": "The bound reflects OFFSET 1,1 and the largest lag of three. There is no extra array hypothesis and no assumption of the recurrence itself.",
+      "nonvacuity": "There are arbitrarily large natural heights satisfying the guard. For height four the source lists 100, consistent with 2·36 + 2·16 − 4.",
+      "quantifiers": "The first conjunct requires the equation for every natural n with 4 ≤ n. The bound puts all three lag indices in the positive-height domain.",
+      "scope_and_credit": "This is Hardin’s first empirical FORMULA at HTML line 232, interpreted with OFFSET at line 184. The fixed TrureTuring result proves this conjunct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero coefficient belongs to the offset-one series. The empty array count at height zero still equals one under the total counting definition.",
+      "clause": "offset-one-series",
+      "conclusion": "HardinA206981.gf represents the sum of a(n) times X to the n for n at least one, as displayed in the manuscript.",
+      "definitions": "PowerSeries.mk uses a zero coefficient at degree zero and casts each positive-degree count into the integer coefficient ring.",
+      "dependencies": "The construction uses PowerSeries.mk over the integers and the same cardinality function as the recurrence. No rational expression defines gf.",
+      "hypotheses": "The series follows OFFSET 1,1 and is formal over the integers. The statement imposes no analytic convergence hypothesis.",
+      "nonvacuity": "Positive coefficients use the actual finite counts, and the source begins with a(1)=4, so the series has a nonzero coefficient at degree one.",
+      "quantifiers": "The coefficient definition covers every natural degree. Each positive degree uses the array count at that exact height.",
+      "scope_and_credit": "The offset comes from Hardin’s A206981 HTML line 184, and the source writes an ordinary g.f. in the first FORMULA at line 232.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero constant coefficients agree. With the initial source terms 4, 16 and 36, the degree-one through degree-three coefficients on the cleared left are 4, 8 and −4.",
+      "clause": "unit-denominator-identity",
+      "conclusion": "Multiplying the source quotient by its unit denominator yields exactly the Lean equality. Multiplying by the inverse recovers the source quotient.",
+      "definitions": "The factored denominator expands to 1−2X−2X²+X³, and the source numerator expands to 4X+8X²−4X³ without changing signs.",
+      "dependencies": "The target uses multiplication and polynomial arithmetic in PowerSeries ℤ. The equivalence with the source fraction uses the unit criterion for formal series.",
+      "hypotheses": "The denominator has constant coefficient one and is a unit in the integer formal power-series ring. This follows from its explicit form.",
+      "nonvacuity": "The coefficient of X on the right is four, and the left uses the independently defined counting series. The identity is a substantive condition on the count.",
+      "quantifiers": "The second conjunct is equality of whole integer formal power series, so it asserts matching coefficients at every natural degree.",
+      "scope_and_credit": "Hardin’s first FORMULA at HTML line 232 gives this g.f. The TrureTuring result proves the cleared equality and the recurrence together.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "32b24470b9ce0af6a917753c95b088c9174e2fc25505cd27124a5d663d2df999",
+  "repository": "lean4human/L4H-20261210-122129-4324-hardin-a206981-width-two-recurrence",
+  "reviewer_operation": "site-review-OB8YiVkys0K1r_P2-pYUSo7gvMSmU5uBWhQ2CEl23VQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read the fixed OEIS A206981 NAME, OFFSET, both empirical FORMULA paragraphs, the examples, CROSSREFS and AUTHOR. The frozen proposition retains the actual width-two array count and both obligations of FORMULA paragraph 1 with no additional mathematical assumption. Its denominator-cleared equality is reversible over integer formal power series. Paragraph 2 is Ettl’s independent indexed comparison, and the archive’s wider-array formulations extend the geometry beyond this target. The audit pairs each exact frozen manuscript excerpt with its corresponding Target.lean bytes.",
+  "source_digest": "e579346298cff7fe545f7e15f27099f063ce812e5ec0368e108509a9ada041be",
+  "target_id": "proposition"
+}
