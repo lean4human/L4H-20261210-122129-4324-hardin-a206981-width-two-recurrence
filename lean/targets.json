@@ -24,6 +24,30 @@
           "value": "递推式和有理生成函数给出该 OEIS 条目所定义的数组在所有正整数高度下的精确计数。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=1 and n=2 no length-three segment is possible, and at n=3 vertical triples first become possible. The recurrence starts at n=4. The total height-zero count and series constant coefficient have distinct roles.",
+        "correspondence": {
+          "conclusion": "Both the integer recurrence and the offset-one rational ordinary generating function are required. The polynomial-times-series equality is equivalent because the displayed denominator is a unit.",
+          "correspondence": "The recurrence is the first conjunct with index guards and signed count arithmetic. The second conjunct uses the actual counting series and the exact expanded numerator and denominator.",
+          "definitions": "The target counts functions from Fin n and Fin 2 into Bool satisfying a universal avoidance predicate. The predicate uses the two literal patterns and four signed unit steps on bounded coordinates.",
+          "hypotheses": "Height is positive where it enters the source sequence, and n is at least four for the three-lag recurrence. There is no wraparound, and the formal series has constant coefficient zero.",
+          "reviewer": "site-review-OB8YiVkys0K1r_P2-pYUSo7gvMSmU5uBWhQ2CEl23VQ",
+          "scope": "The target covers the first empirical FORMULA paragraph. Martin Ettl’s second paragraph and the archive’s general-width follow-up have separate coordinates and remain outside this conjunction.",
+          "source_statement": "OEIS A206981 revision 17, NAME and OFFSET 1,1 fix the count. The first FORMULA, HTML line 232, prints an empirical recurrence and its rational ordinary generating function."
+        },
+        "dependencies": "The frozen target imports Mathlib finite cardinality and basic power series. It depends on its local geometric and counting definitions. The separately prepared citation proof uses the fixed TrureTuring result.",
+        "domains": "Fin n × Fin 2 indexes each ordinary rectangle, Bool encodes zero and one, and Nat.card counts the finite subtype. The recurrence and generating series use integer count values.",
+        "evidence": {
+          "audit_sha256": "d74d29df170b0711a7a473cdf19134f49cc8758408ff065a4767aa87e8043c9a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "32b24470b9ce0af6a917753c95b088c9174e2fc25505cd27124a5d663d2df999"
+        },
+        "nonvacuity": "All positive heights are represented. Constant arrays always give valid elements and the source lists the initial counts 4, 16 and 36. The target requires equalities for these actual counts through the series, rather than defining counts by the asserted formulas.",
+        "preparer": "site-publication-1f3377e54b92688111bde924e71dcc2736f97208",
+        "reviewer": "site-review-OB8YiVkys0K1r_P2-pYUSo7gvMSmU5uBWhQ2CEl23VQ",
+        "source_sha256": "e579346298cff7fe545f7e15f27099f063ce812e5ec0368e108509a9ada041be",
+        "target_digest": "97a833ead557a8b1c0416dcfdc5c2a94aefac2a760fa9b67dcbae33efd750490"
+      },
       "source": {
         "authors": [
           "R. H. Hardin"
@@ -34,7 +58,7 @@
         "revision": "1f3377e54b92688111bde924e71dcc2736f97208",
         "sha256": "e579346298cff7fe545f7e15f27099f063ce812e5ec0368e108509a9ada041be"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "97a833ead557a8b1c0416dcfdc5c2a94aefac2a760fa9b67dcbae33efd750490"
     }
   }

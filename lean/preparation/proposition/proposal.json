@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 2$ arrays with entries in $\\{0,1\\}$",
+      "id": "array-count",
+      "lean_fragment": "noncomputable def HardinA206981.a (n : ℕ) : ℕ :=\n  Nat.card {A : Fin n → Fin 2 → Bool // HardinA206981.Avoids A}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "that avoid both patterns $010$ and $101$.",
+      "id": "forbidden-patterns",
+      "lean_fragment": "def HardinA206981.Forbidden (x y z : Bool) : Prop :=\n  (x = false ∧ y = true ∧ z = false) ∨\n    (x = true ∧ y = false ∧ z = true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A pattern occurs when three consecutive cells in a row, column, diagonal or antidiagonal have those entries in order.",
+      "id": "straight-segments",
+      "lean_fragment": "def HardinA206981.StraightTriple {n : ℕ} (p q r : Fin n × Fin 2) : Prop :=\n  ∃ dr dc : ℤ,\n    ((dr = 0 ∧ dc = 1) ∨ (dr = 1 ∧ dc = 0) ∨\n      (dr = 1 ∧ dc = 1) ∨ (dr = 1 ∧ dc = -1)) ∧\n    (q.1.val : ℤ) = (p.1.val : ℤ) + dr ∧\n    (r.1.val : ℤ) = (q.1.val : ℤ) + dr ∧\n    (q.2.val : ℤ) = (p.2.val : ℤ) + dc ∧\n    (r.2.val : ℤ) = (q.2.val : ℤ) + dc",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The arrays are ordinary rectangles. All three cells of a pattern lie inside the rectangle, with no wraparound.",
+      "id": "rectangle-boundary",
+      "lean_fragment": "def HardinA206981.Avoids {n : ℕ} (A : Fin n → Fin 2 → Bool) : Prop :=\n  ∀ p q r : Fin n × Fin 2, HardinA206981.StraightTriple p q r →\n    ¬ HardinA206981.Forbidden (A p.1 p.2) (A q.1 q.2) (A r.1 r.2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove Hardin’s empirical recurrence\n$$\na(n)=2a(n-1)+2a(n-2)-a(n-3)\\qquad(n\\ge 4)\n$$",
+      "id": "signed-recurrence",
+      "lean_fragment": "  (∀ n : ℕ, 4 ≤ n →\n    (HardinA206981.a n : ℤ) =\n      2 * (HardinA206981.a (n - 1) : ℤ) + 2 * (HardinA206981.a (n - 2) : ℤ) -\n        (HardinA206981.a (n - 3) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and the ordinary generating function identity\n$$\nG(X)=\\sum_{n\\ge 1}a(n)X^n",
+      "id": "offset-one-series",
+      "lean_fragment": "noncomputable def HardinA206981.gf : PowerSeries ℤ :=\n  PowerSeries.mk fun n : ℕ => if n = 0 then 0 else (HardinA206981.a n : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and the ordinary generating function identity\n$$\nG(X)=\\sum_{n\\ge 1}a(n)X^n\n=\\frac{-4X(-1-2X+X^2)}{(1+X)(X^2-3X+1)}.\n$$\nThe latter is an identity in $\\mathbb{Z}[[X]]$. Equivalently,\n$$\nG(X)(1-2X-2X^2+X^3)=4X+8X^2-4X^3.\n$$",
+      "id": "unit-denominator-identity",
+      "lean_fragment": "  HardinA206981.gf * (1 - 2 * X - 2 * X ^ 2 + X ^ 3) = 4 * X + 8 * X ^ 2 - 4 * X ^ 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1f3377e54b92688111bde924e71dcc2736f97208",
+  "reading": {
+    "en": {
+      "contribution": "The target counts actual in-bounds arrays and retains both identities. It makes the signed recurrence and offset-one series explicit, and encodes the source quotient by an equivalent equality with its unit denominator cleared.",
+      "credit": "R. H. Hardin is the author of OEIS A206981, dated February 14, 2012 in AUTHOR. The first FORMULA paragraph is empirical in the fixed page. TrureTuring provides the later formal proof of that paragraph at its fixed declaration.",
+      "motivation": "The two-column avoidance counts connect a finite binary-array problem to exact recurrence and formal-series descriptions at arbitrary positive height.",
+      "statement": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 2$ arrays with entries in $\\{0,1\\}$ that avoid both patterns $010$ and $101$. A pattern occurs when three consecutive cells in a row, column, diagonal or antidiagonal have those entries in order.\n\nProve Hardin’s empirical recurrence\n$$\na(n)=2a(n-1)+2a(n-2)-a(n-3)\\qquad(n\\ge 4)\n$$\nand the ordinary generating function identity\n$$\nG(X)=\\sum_{n\\ge 1}a(n)X^n\n=\\frac{-4X(-1-2X+X^2)}{(1+X)(X^2-3X+1)}.\n$$\nThe latter is an identity in $\\mathbb{Z}[[X]]$. Equivalently,\n$$\nG(X)(1-2X-2X^2+X^3)=4X+8X^2-4X^3.\n$$",
+      "title": "Hardin’s width-two binary array recurrence and generating function (OEIS A206981)"
+    },
+    "zh": {
+      "contribution": "目标对实际矩形数组计数，保留带整数减法的递推和从下标一开始的生成函数。利用分母在整数形式幂级数环中可逆，将分式恒等式写成等价的清分母等式。",
+      "credit": "OEIS A206981 的 AUTHOR 栏署名 R. H. Hardin，日期为 2012 年 2 月 14 日。固定原文的 FORMULA 第一段标为经验公式。TrureTuring 的固定声明给出了该段两个公式的形式化证明。",
+      "motivation": "这个计数问题把两列二元数组的局部禁形与适用于所有正整数高度的精确递推及形式生成函数联系起来。",
+      "statement": "对每个正整数 $n$，设 $a(n)$ 为同时避开模式 $010$ 和 $101$ 的 $n\\times 2$ 二元数组个数，数组元素取自 $\\{0,1\\}$。若同一行、同一列、同一条对角线或反对角线上的连续三个格子依次具有某个模式的取值，则称该模式出现。\n\n证明 Hardin 提出的经验递推式\n$$\na(n)=2a(n-1)+2a(n-2)-a(n-3)\\qquad(n\\ge 4)\n$$\n以及普通生成函数恒等式\n$$\nG(X)=\\sum_{n\\ge 1}a(n)X^n\n=\\frac{-4X(-1-2X+X^2)}{(1+X)(X^2-3X+1)}.\n$$\n后一个等式在 $\\mathbb{Z}[[X]]$ 中成立，等价地，\n$$\nG(X)(1-2X-2X^2+X^3)=4X+8X^2-4X^3.\n$$",
+      "title": "Hardin 的两列二元数组递推与生成函数（OEIS A206981）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-122129-4324-hardin-a206981-width-two-recurrence",
+  "review_scope": {
+    "boundary_cases": "At n=1 and n=2 no length-three segment is possible, and at n=3 vertical triples first become possible. The recurrence starts at n=4. The total height-zero count and series constant coefficient have distinct roles.",
+    "correspondence": {
+      "conclusion": "Both the integer recurrence and the offset-one rational ordinary generating function are required. The polynomial-times-series equality is equivalent because the displayed denominator is a unit.",
+      "correspondence": "The recurrence is the first conjunct with index guards and signed count arithmetic. The second conjunct uses the actual counting series and the exact expanded numerator and denominator.",
+      "definitions": "The target counts functions from Fin n and Fin 2 into Bool satisfying a universal avoidance predicate. The predicate uses the two literal patterns and four signed unit steps on bounded coordinates.",
+      "hypotheses": "Height is positive where it enters the source sequence, and n is at least four for the three-lag recurrence. There is no wraparound, and the formal series has constant coefficient zero.",
+      "reviewer": "site-review-OB8YiVkys0K1r_P2-pYUSo7gvMSmU5uBWhQ2CEl23VQ",
+      "scope": "The target covers the first empirical FORMULA paragraph. Martin Ettl’s second paragraph and the archive’s general-width follow-up have separate coordinates and remain outside this conjunction.",
+      "source_statement": "OEIS A206981 revision 17, NAME and OFFSET 1,1 fix the count. The first FORMULA, HTML line 232, prints an empirical recurrence and its rational ordinary generating function."
+    },
+    "dependencies": "The frozen target imports Mathlib finite cardinality and basic power series. It depends on its local geometric and counting definitions. The separately prepared citation proof uses the fixed TrureTuring result.",
+    "domains": "Fin n × Fin 2 indexes each ordinary rectangle, Bool encodes zero and one, and Nat.card counts the finite subtype. The recurrence and generating series use integer count values.",
+    "nonvacuity": "All positive heights are represented. Constant arrays always give valid elements and the source lists the initial counts 4, 16 and 36. The target requires equalities for these actual counts through the series, rather than defining counts by the asserted formulas.",
+    "preparer": "site-publication-1f3377e54b92688111bde924e71dcc2736f97208",
+    "reviewer": "site-review-OB8YiVkys0K1r_P2-pYUSo7gvMSmU5uBWhQ2CEl23VQ",
+    "source_sha256": "e579346298cff7fe545f7e15f27099f063ce812e5ec0368e108509a9ada041be",
+    "target_digest": "97a833ead557a8b1c0416dcfdc5c2a94aefac2a760fa9b67dcbae33efd750490"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "R. H. Hardin"
+    ],
+    "locator": "A206981, revision 17, first FORMULA paragraph beginning “Empirical: a(n) = 2*a(n-1)”. NAME defines the arrays and OFFSET is 1,1.",
+    "path": "README.md",
+    "prior_credit": "R. H. Hardin is the author of OEIS A206981, which lists both formulas empirically in its first FORMULA paragraph. TrureTuring proves both identities for the actual arrays in D5.S1.Words.AdmissibleWords.HardinWidthTwoRecurrence.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "1f3377e54b92688111bde924e71dcc2736f97208",
+    "sha256": "e579346298cff7fe545f7e15f27099f063ce812e5ec0368e108509a9ada041be"
+  },
+  "source_digest": "e579346298cff7fe545f7e15f27099f063ce812e5ec0368e108509a9ada041be",
+  "sources": {
+    "README.md": {
+      "sha256": "e579346298cff7fe545f7e15f27099f063ce812e5ec0368e108509a9ada041be"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.SetTheory.Cardinal.Finite\nimport Mathlib.RingTheory.PowerSeries.Basic\n\ndef HardinA206981.Forbidden (x y z : Bool) : Prop :=\n  (x = false ∧ y = true ∧ z = false) ∨\n    (x = true ∧ y = false ∧ z = true)\n\ndef HardinA206981.StraightTriple {n : ℕ} (p q r : Fin n × Fin 2) : Prop :=\n  ∃ dr dc : ℤ,\n    ((dr = 0 ∧ dc = 1) ∨ (dr = 1 ∧ dc = 0) ∨\n      (dr = 1 ∧ dc = 1) ∨ (dr = 1 ∧ dc = -1)) ∧\n    (q.1.val : ℤ) = (p.1.val : ℤ) + dr ∧\n    (r.1.val : ℤ) = (q.1.val : ℤ) + dr ∧\n    (q.2.val : ℤ) = (p.2.val : ℤ) + dc ∧\n    (r.2.val : ℤ) = (q.2.val : ℤ) + dc\n\ndef HardinA206981.Avoids {n : ℕ} (A : Fin n → Fin 2 → Bool) : Prop :=\n  ∀ p q r : Fin n × Fin 2, HardinA206981.StraightTriple p q r →\n    ¬ HardinA206981.Forbidden (A p.1 p.2) (A q.1 q.2) (A r.1 r.2)\n\nnoncomputable def HardinA206981.a (n : ℕ) : ℕ :=\n  Nat.card {A : Fin n → Fin 2 → Bool // HardinA206981.Avoids A}\n\nnoncomputable def HardinA206981.gf : PowerSeries ℤ :=\n  PowerSeries.mk fun n : ℕ => if n = 0 then 0 else (HardinA206981.a n : ℤ)\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, 4 ≤ n →\n    (HardinA206981.a n : ℤ) =\n      2 * (HardinA206981.a (n - 1) : ℤ) + 2 * (HardinA206981.a (n - 2) : ℤ) -\n        (HardinA206981.a (n - 3) : ℤ)) ∧\n  HardinA206981.gf * (1 - 2 * X - 2 * X ^ 2 + X ^ 3) = 4 * X + 8 * X ^ 2 - 4 * X ^ 3\n",
+    "state": "preparing",
+    "target_digest": "97a833ead557a8b1c0416dcfdc5c2a94aefac2a760fa9b67dcbae33efd750490"
+  },
+  "target_id": "proposition"
+}
