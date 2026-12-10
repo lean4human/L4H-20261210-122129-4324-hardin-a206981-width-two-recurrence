@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-122129-4324-hardin-a206981-width-two-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $n$, let $a(n)$ be the number of $n\\times 2$ arrays with entries in $\\{0,1\\}$ that avoid both patterns $010$ and $101$. A pattern occurs when three consecutive cells in a row, column, diagonal or antidiagonal have those entries in order.\n\nProve Hardin’s empirical recurrence\n$$\na(n)=2a(n-1)+2a(n-2)-a(n-3)\\qquad(n\\ge 4)\n$$\nand the ordinary generating function identity\n$$\nG(X)=\\sum_{n\\ge 1}a(n)X^n\n=\\frac{-4X(-1-2X+X^2)}{(1+X)(X^2-3X+1)}.\n$$\nThe latter is an identity in $\\mathbb{Z}[[X]]$. Equivalently,\n$$\nG(X)(1-2X-2X^2+X^3)=4X+8X^2-4X^3.\n$$",
+          "title": "Hardin’s width-two binary array recurrence and generating function (OEIS A206981)",
+          "value": "The recurrence and rational generating function give exact counts at every positive height for the arrays in the OEIS entry."
+        },
+        "zh": {
+          "statement": "对每个正整数 $n$，设 $a(n)$ 为同时避开模式 $010$ 和 $101$ 的 $n\\times 2$ 二元数组个数，数组元素取自 $\\{0,1\\}$。若同一行、同一列、同一条对角线或反对角线上的连续三个格子依次具有某个模式的取值，则称该模式出现。\n\n证明 Hardin 提出的经验递推式\n$$\na(n)=2a(n-1)+2a(n-2)-a(n-3)\\qquad(n\\ge 4)\n$$\n以及普通生成函数恒等式\n$$\nG(X)=\\sum_{n\\ge 1}a(n)X^n\n=\\frac{-4X(-1-2X+X^2)}{(1+X)(X^2-3X+1)}.\n$$\n后一个等式在 $\\mathbb{Z}[[X]]$ 中成立，等价地，\n$$\nG(X)(1-2X-2X^2+X^3)=4X+8X^2-4X^3.\n$$",
+          "title": "Hardin 的两列二元数组递推与生成函数（OEIS A206981）",
+          "value": "递推式和有理生成函数给出该 OEIS 条目所定义的数组在所有正整数高度下的精确计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "R. H. Hardin"
+        ],
+        "locator": "A206981, revision 17, first FORMULA paragraph beginning “Empirical: a(n) = 2*a(n-1)”. NAME defines the arrays and OFFSET is 1,1.",
+        "path": "README.md",
+        "prior_credit": "R. H. Hardin is the author of OEIS A206981, which lists both formulas empirically in its first FORMULA paragraph. TrureTuring proves both identities for the actual arrays in D5.S1.Words.AdmissibleWords.HardinWidthTwoRecurrence.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "1f3377e54b92688111bde924e71dcc2736f97208",
+        "sha256": "e579346298cff7fe545f7e15f27099f063ce812e5ec0368e108509a9ada041be"
+      },
+      "state": "preparing",
+      "target_digest": "97a833ead557a8b1c0416dcfdc5c2a94aefac2a760fa9b67dcbae33efd750490"
+    }
+  }
 }
